@@ -11,11 +11,11 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from sessionmaker import Session
-from sqlalchemy import create_engine,column,Integer,String,
+from sqlalchemy import create_engine,column,Integer,String
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 # Database setup
-Database_URl=""
+Database_URl=" "
 engine= create_engine(Database_URl, create_engine_args={"echo":True})
 Base= declarative_base()
 SessionLocal=sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -80,14 +80,6 @@ class Nutrition(Base):
         weight:int
         notes:str
 
-# def db Session(get_db){
-#     get_db=sessionModel()
-# finally:
-#  yield db
-# try:
-#  error
-# }
-
 @app.get("/workout")
 def worklist(id:int,db:session):
     db.query.all()
@@ -103,11 +95,34 @@ def worklist(id:int,db:session):
 @app.get("/workout/{user_id}")
 def worklists(user_id:int,db:session):
     for user_id in Workout:
-        if(user_id==id):
+        if(user_id==workout.id):
             return user_id
     else:
         raise HTTPException("404 not found")
-
+    
+@app.get("/nutrients/{user_id}")
+def worklists(user_id:int,db:session):
+    for user_id in Workout:
+        if(user_id==nutrients.id):
+            return user_id
+    else:
+        raise HTTPException("404 not found")
+    
+@app.get("/progress/{user_id}")
+def worklists(user_id:int,db:session):
+    for user_id in progress:
+        if(user_id==progress.id):
+            return user_id
+    else:
+        raise HTTPException("404 not found")
+    
+@app.delete("/progress/{user_id}")
+def worklists(user_id:int,db:session):
+    for user_id in Progres:
+        if(user_id==Progres.id):
+             db.delete(user_id)
+    else:
+        raise HTTPException("404 not found")
 
 
  

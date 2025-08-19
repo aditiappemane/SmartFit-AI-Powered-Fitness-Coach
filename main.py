@@ -29,8 +29,25 @@ embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 vector = embeddings.embed_query("hello, world!")
 vector[:5]
 
-class googlegenembeddings(text:str)
+class googlegenembeddings(text:str):
 googlegenembeddings()
+ embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+
+class Questions(BaseModel):
+    questions: List[str] = Field(
+        description="A list of sub-questions related to the input query."
+    )
+
+
+model = GoogleGenerativeAIEmbeddings(model="gemini-1.5 flash", temperature=0)
+structured_model = model.with_structured_output(Questions)
+
+
+system = """You are a helpful assistant that generates multiple sub-questions related to an input question. \n
+The goal is to break down the input into a set of sub-problems / sub-questions that can be answered independently. \n"""
+
+question = """What are the main components of an LLM-powered autonomous agent system?"""
+questions = structured_model.invoke([SystemMessage(content=system)]+[HumanMessage(content=question)])
 
 
 
