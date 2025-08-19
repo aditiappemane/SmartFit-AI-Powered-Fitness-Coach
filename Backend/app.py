@@ -11,7 +11,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from sessionmaker import Session
-from sqlalchemy import create_engine,column,Integer,String
+from sqlalchemy import create_engine,column,Integer,String,
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 # Database setup
@@ -66,7 +66,59 @@ class Nutrition(Base):
         date:int
         Exercise:str
         durarion:int
-        
+
+
+    class Nutrition(BaseModel):
+        meals:str
+        calories:str
+        macros:str
+
+    class Progress(BaseModel):
+        Workout_id=int
+        sets=int
+        reps=int
+        weight:int
+        notes:str
+
+# def db Session(get_db){
+#     get_db=sessionModel()
+# finally:
+#  yield db
+# try:
+#  error
+# }
+
+@app.get("/workout")
+def worklist(id:int,db:session):
+    db.query.all()
+
+@app.get("/Nutirients")
+def worklist(id:int,db:session):
+    db.query.all()
+
+@app.get("/progress")
+def worklist(id:int,db:session):
+    db.query.all()
+
+@app.get("/workout/{user_id}")
+def worklists(user_id:int,db:session):
+    for user_id in Workout:
+        if(user_id==id):
+            return user_id
+    else:
+        raise HTTPException("404 not found")
+
+
+
+ 
+
+
+
+
+
+
+
+    
 
 
 
